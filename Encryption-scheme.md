@@ -48,13 +48,7 @@ Each file carries a version byte allowing the client to properly handle legacy s
 
 ### Encryption
 
-<u>Note:</u> the nonce is made up of three parts:
-
-1. Unix epoch (4 bytes)
-2. File counter (2 bytes, increased by two every encryption process)
-3. Salt (6 bytes)
-
-This combination helps to generate unique nonces.
+<u>Note:</u> the file counter is incremented by two every encryption process
 
 1. V <- 0x00
 2. Sk1 <- RNG(64)
