@@ -20,7 +20,7 @@ In order to fully understand this document, it may be wise to read the [encrypti
 
 In general, [cryptosystems](https://en.wikipedia.org/wiki/Cryptosystem) are secure by design. That is, they do not contain voluntary vulnerabilities (i.e. backdoors). However, their implementation (in either software or hardware) may leads to weaknesses that an attacker could exploit.
 
-In the case of [GCM](https://en.wikipedia.org/wiki/Galois/Counter_Mode), as it uses [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) as a stream cipher, there is an attack vector that cannot be prevented (no matter the implementation). The key:nonce pair may not be used to encrypt to distinct plaintexts, otherwise an attacker may recover portions of each plaintext.
+In the case of [GCM](https://en.wikipedia.org/wiki/Galois/Counter_Mode), as it uses [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) as a stream cipher, there is an attack vector that cannot be prevented (no matter the implementation). The key:nonce pair may not be used to encrypt two distinct plaintexts, lest an attacker may recover portions of each plaintext.
 
 The [original GCM paper](http://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf) on page 18 also recommends that
 >The  probability  that  the  authenticated  encryption  function  ever  will  be  invoked  with  the same IV and the same key on two (or more) distinct sets of input data shall be no greater than 2^-32.
