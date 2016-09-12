@@ -62,7 +62,7 @@ By simply choosing a strong password, say 60 bits of entropy, the difficulty of 
 
 If the user employs a randomly generated password containing (case sensitive) alphanumeric characters, 256 bit of entropy may be achieved starting from `256/log2(62) = ~42.99` or 43 characters. In this case, the cracking time would be `4*2^255/(13'642'748*60*60*24*365) = 8.3262852E68` trillion years and it would cost `(4*2^255/(13'642'748*60*60))*71'428*.0703 = ~2.36E70` USD.
 
-This is, of course, without considering the probability that the user may be subject to [rubber-hose cryptanalysis](https://en.wikipedia.org/wiki/Rubber-hose_cryptanalysis). Future progress in IT hardware may also decrease the cost while increasing the cracking time.
+This is, of course, without considering the probability that the user may be subject to [rubber-hose cryptanalysis](https://en.wikipedia.org/wiki/Rubber-hose_cryptanalysis). Future progress in IT hardware may also decrease the cost and the cracking time.
 
 ## Recovering K2
 
