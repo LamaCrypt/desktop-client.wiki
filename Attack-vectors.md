@@ -79,7 +79,7 @@ As it is more computationally expensive to find the right R than to simply itera
 
 ## Exploiting key:nonce reuse
 
-The general rule for stream cipher is to never reuse a key for two distinct encryption processes. Should it be reused, an attacker may recover portions of each original plaintext.
+The general rule for stream cipher is to never reuse a key for two distinct encryption processes. Should it be reused nonetheless, an attacker may recover portions of each original plaintext by using special algorithms on the XOR of the two ciphertexts (see [this blog post](https://cryptosmith.com/2008/05/31/stream-reuse/)).
 
 In the following cases, we assume all encryption processes happen at the same time (T=T') and that they all share the same file counter (I=I').
 
