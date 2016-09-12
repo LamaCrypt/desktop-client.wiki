@@ -71,6 +71,8 @@ Each file carries a version byte allowing the client to properly handle legacy s
 
 ### Decryption
 
+<u>Note:</u> when downloading a shared file, only N2 is sent as K2 has already been made available to the person which downloads it.
+
 1. V <- C[0]
 2. Sk1 <- C[1..64]
 3. N1 <- C[65..76]
