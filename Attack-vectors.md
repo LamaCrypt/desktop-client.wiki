@@ -6,8 +6,8 @@
     * [Recovering the encryption password](https://github.com/LamaCrypt/desktop-client/wiki/Attack-vectors#recovering-the-encryption-password)
     * [Recovering K2](https://github.com/LamaCrypt/desktop-client/wiki/Attack-vectors#recovering-the-encryption-password)
     * [Exploiting key:nonce reuse](https://github.com/LamaCrypt/desktop-client/wiki/Attack-vectors#recovering-the-encryption-password)
-        * [Recovering the encryption password](https://github.com/LamaCrypt/desktop-client/wiki/Attack-vectors#recovering-the-encryption-password)
-        * [Recovering the encryption password](https://github.com/LamaCrypt/desktop-client/wiki/Attack-vectors#recovering-the-encryption-password)
+        * [K1:N1](https://github.com/LamaCrypt/desktop-client/wiki/Attack-vectors#recovering-the-encryption-password)
+        * [K2:N2](https://github.com/LamaCrypt/desktop-client/wiki/Attack-vectors#recovering-the-encryption-password)
 
 
 # Introduction
