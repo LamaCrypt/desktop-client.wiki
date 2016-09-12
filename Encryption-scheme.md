@@ -83,4 +83,4 @@ Each file carries a version byte allowing the client to properly handle legacy s
 8. N2 <- C[222..233]
 9. K2_KDF_N <- C[234]
 10. K2 <- KDF(R, Sk2, K2_KDF_N)
-11. C <- E(C[235..x], K2, N2)
+11. P <- E(C[235..x], K2, N2)
