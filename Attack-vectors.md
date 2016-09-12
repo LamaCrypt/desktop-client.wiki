@@ -89,7 +89,7 @@ In the following cases, elements related to two distinct events that happen at t
 
 ### K1:N1
 
-Let `p(K1=K1' ∩ N1=N1')` be the probability of two distinct instances of the client using the same key:nonce pair.
+Let `p(K1=K1' ∩ N1=N1')` be the probability of two distinct instances of the client using the same key:nonce pair for K1 and N1.
 
 Recall that `K1 = KDF(pw, Sk1, K1_KDF_N)` and that `N1 = T + I + Sn1` from low to high.
 
@@ -99,14 +99,34 @@ We have that `p(K1=K1') = p(Sk1=Sk1')`. Since Sk1 is a random value of 64 bytes,
 
 We also have that `p(N1=N1') = p(Sn1=Sn1')`. Since Sn1 is a random value of 6 bytes, we may observe nonce collisions after `√(2^48)=2^24` salts have been generated in one second (since the nonce is time-based). That is, if `2^48 = 16777216` files are uploaded in one second, at least two of them will have the same nonce.
 
-Therefore, we can deduct that the probability of two client instances sharing the same key:nonce pair is `2^-256*2^-24 = 2^-280`.
+Therefore, we can deduct that the probability of two client instances sharing the same key:nonce pair for K1 and N1 is `2^-256*2^-24 = 2^-280`.
 
 If instead we try to calculate the number of files that must be uploaded before the probability that a key:nonce reuse occurs becomes significant enough, we have to use the formula from the [birthday problem](https://en.wikipedia.org/wiki/Birthday_problem):
 
 `p(n;H) = 1-e^((-n^2)/(2H))` where H is the number of possible outcomes and n the number of tested outcomes.
 
-When calculating probability for random binary values, the formula may be changed to `p(n;x) = 1-e^((-n^2)/(2^(x+1)))` where x is the length of the randomly generate value in bits.
+When calculating probability for random binary values, the formula may be changed to `p(n;x) = 1-e^((-n^2)/(2^(x+1)))` where x is the length of the randomly generated value in bits.
 
 We want to know how many files must be uploaded before there is a 50% chance for key:nonce reuse to happen between any two files, so we calculate `0.5 = 1-e^((-n^2)/(2^(280+1)))` which gives us that `n = 1641070056644612780494834467561731547725824`.
 
 ### K2:N2
+
+Let `p(K2=K2' ∩ N2=N2')` be the probability of two distinct instances of the client using the same key:nonce pair for K2 and N2.
+
+Recall that `K2 = KDF(R, Sk2, K2_KDF_N)` and that `N2 = (T+1) + (I+1) + Sn2` from low to high.
+
+The probability of having nonce duplicates does not influence the probability of having key duplicates, and vice versa, as in both cases the client generates random values which are not related. Hence, `p(K2=K2' ∩ N2=N2') = p(K2=K2')*p(N2=N2')`.
+
+We have that `p(K2=K2') = p(R=R')*p(Sk2=Sk2')`. Since both R and Sk2 are random values of 64 bytes, we may observe key collisions after `√(2^512*2^512)=2^512` keys have been generated in total.
+
+We also have that `p(N2=N2') = p(Sn2=Sn2')`. Since Sn2 is a random value of 6 bytes, we may observe nonce collisions after `√(2^48)=2^24` salts have been generated in one second (since the nonce is time-based). That is, if `2^48 = 16777216` files are uploaded in one second, at least two of them will have the same nonce.
+
+Therefore, we can deduct that the probability of two client instances sharing the same key:nonce pair for K2 and N2 is `2^-512*2^-24 = 2^-536`.
+
+If instead we try to calculate the number of files that must be uploaded before the probability that a key:nonce reuse occurs becomes significant enough, we have to use the formula from the [birthday problem](https://en.wikipedia.org/wiki/Birthday_problem):
+
+`p(n;H) = 1-e^((-n^2)/(2H))` where H is the number of possible outcomes and n the number of tested outcomes.
+
+When calculating probability for random binary values, the formula may be changed to `p(n;x) = 1-e^((-n^2)/(2^(x+1)))` where x is the length of the randomly generated value in bits.
+
+We want to know how many files must be uploaded before there is a 50% chance for key:nonce reuse to happen between any two files, so we calculate `0.5 = 1-e^((-n^2)/(2^(536+1)))` which gives us that `n = 558427203158107394502663747965052565173121974989220904841378319383157732743839744`.
