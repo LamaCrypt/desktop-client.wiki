@@ -14,26 +14,13 @@ Each file carries a version byte allowing the client to properly handle legacy s
 
 ## v00
 
-### Constants
-
-* Cipher: AES
-* Key size: 256 bits
-* Mode of operation: GCM
-* GCM nonce size: 12 bytes
-* GCM tag length: 128 bits
-* KDF: scrypt
-    * r=8, p=1, dkLen=32
-* Sk length: 64 bytes
-* Sn length: 6 bytes
-* R length: 64 bytes
-
 ### Variables
 
 * P - plaintext
 * C - ciphertext
 * V - version byte
 * E - cipher engine
-    * Parameters: plaintext data, key, nonce
+    * Parameters: plaintext, key, nonce
 * KDF - key derivation function (scrypt)
     * Parameters: password, salt, CPU/memory cost factor
 * Skx - KDF salt
@@ -46,14 +33,28 @@ Each file carries a version byte allowing the client to properly handle legacy s
     * K1: 21
         * Can be set to 20 or 22
     * K2: 19
-* 
-* 
-* 
-* 
 
+### Constants
 
+* Cipher: AES
+* Key size: 256 bits
+* Mode of operation: GCM
+* GCM nonce size: 12 bytes
+* GCM tag length: 128 bits
+* KDF static parameters: r=8, p=1, dkLen=32
+* Skx length: 64 bytes
+* Snx length: 6 bytes
+* R length: 64 bytes
 
 ### Encryption
+
+<u>Note:</u> the nonce is made up of three parts:
+
+1. Unix epoch (4 bytes)
+2. File counter (2 bytes, increased by two every encryption process)
+3. Salt (6 bytes)
+
+This combination helps to generate unique nonces.
 
 1. V <- 0x00
 2. Sk1 <- RNG(64)
@@ -73,3 +74,17 @@ Each file carries a version byte allowing the client to properly handle legacy s
 16. N2[4..5] <- I + 1
 17. N2[6..11] <- Sn2
 18. C <- Sk2 + N2 + K2_KDF_N + E(P, K2, N2)
+
+### Decryption
+
+1. V <- C[0]
+2. Sk1 <- C[1..64]
+3. N1 <- C[65..76]
+4. K1_KDF_N <- C[77]
+5. K1 <- KDF(pw, Sk1, K1_KDF_N)
+6. R <- E(C[78..157], K1, N1)
+7. Sk2 <- C[158..221]
+8. N2 <- C[222..233]
+9. K2_KDF_N <- C[234]
+10. K2 <- KDF(R, Sk2, K2_KDF_N)
+11. C <- E(C[235..x], K2, N2)
