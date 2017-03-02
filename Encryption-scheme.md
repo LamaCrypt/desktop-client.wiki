@@ -3,6 +3,7 @@
 * [Introduction](https://github.com/LamaCrypt/desktop-client/wiki/Encryption-scheme#introduction)
 * [Scheme version](https://github.com/LamaCrypt/desktop-client/wiki/Encryption-scheme#scheme-version)
     * [v00](https://github.com/LamaCrypt/desktop-client/wiki/Encryption-scheme#v00)
+    * [v01](https://github.com/LamaCrypt/desktop-client/wiki/Encryption-scheme#v01)
 
 # Introduction
 
