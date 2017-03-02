@@ -84,3 +84,7 @@ Each file carries a version byte allowing the client to properly handle legacy s
 9. K2_KDF_N <- C[234]
 10. K2 <- KDF(R, Sk2, K2_KDF_N)
 11. P <- E(C[235..x], K2, N2)
+
+## v01
+
+Scheme version 0x01 is exactly the same as 0x00, except that encryption keys are 128 bits long (AES-128). This is required from some platforms where the JRE does not allow the use of 256 bits keys without installing the JCE file.
